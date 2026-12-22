@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07152f">
+  <title>LO-TEN-GO | Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">L</span><span>LO-TEN-GO</span><small>DEMO</small></div>
+    <button id="admin-toggle" class="ghost">Administrador</button>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">PLATAFORMA DE DEMOSTRACIÓN</p>
+        <h1>Selecciona tus<br><span>números</span></h1>
+        <p class="sub">Elige uno o varios números y asigna una cantidad hipotética a cada uno.</p>
+      </div>
+      <div class="metric"><span>Multiplicador de ejemplo</span><strong>70×</strong><small>Importes ficticios · Sin pagos reales</small></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <div><p class="eyebrow">TABLERO</p><h2>Números disponibles</h2></div>
+        <div class="legend"><i></i> Disponible <b class="selected-dot"></b> Seleccionado</div>
+      </div>
+      <div id="numbers" class="numbers"><p class="muted">Conectando con la base de datos…</p></div>
+    </section>
+
+    <section class="panel selection-panel">
+      <div class="section-head"><div><p class="eyebrow">TU SELECCIÓN</p><h2>Resumen hipotético</h2></div></div>
+      <div id="selection" class="selection-empty">Selecciona números para comenzar.</div>
+      <div class="total-row"><span>Total hipotético</span><strong id="total">$0.00</strong></div>
+      <button id="confirm" class="primary" disabled>Confirmar selección</button>
+      <p class="fineprint">Esta página es una simulación. No acepta dinero, pagos ni apuestas reales.</p>
+      <div id="client-message" class="message" aria-live="polite"></div>
+    </section>
+
+    <section id="admin" class="panel admin-panel hidden">
+      <div class="section-head"><div><p class="eyebrow">ACCESO PRIVADO</p><h2>Panel administrador</h2></div><button id="logout" class="ghost hidden">Cerrar sesión</button></div>
+      <div id="login-box">
+        <label>Correo electrónico<input id="email" type="email" autocomplete="username" placeholder="Correo del administrador"></label>
+        <label>Contraseña<input id="password" type="password" autocomplete="current-password" placeholder="Contraseña"></label>
+        <button id="login" class="primary">Iniciar sesión</button>
+      </div>
+      <div id="admin-content" class="hidden">
+        <h3>Alertas de topes</h3><div id="alerts" class="admin-list">Inicia sesión para consultar alertas.</div>
+        <h3>Confirmaciones ficticias</h3><div id="history" class="admin-list">Cargando historial…</div>
+      </div>
+      <div id="admin-message" class="message" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer>LO-TEN-GO · Entorno de demostración</footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
