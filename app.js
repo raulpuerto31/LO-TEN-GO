@@ -19,7 +19,7 @@ function renderNumbers(){
   const byNum=new Map(numberRows.map(r=>[String(r.number),r]));
   $("numbers").innerHTML=Array.from({length:100},(_,i)=>{
     const n=String(i).padStart(2,"0"), row=byNum.get(n);
-    const unavailable=row && row.status!=="Available";
+    const unavailable=row && String(row.status).toLowerCase()!=="available";
     const selected=chosen.has(n);
   return `<button types="button" class="num ${selected?"selected":""} ${unavailable?"unavailable":""}" data-number="${n}" ${unavailable?"disabled":""} title="${row?`Acumulado hipotético ${money(row.simulated_amount_usd)} / tope ${money(row.cap_usd)}`:"Número no configurado"}">${n}</button>`;
   }).join("");
