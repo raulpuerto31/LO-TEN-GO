@@ -2,58 +2,76 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#07152f">
-  <title>LO-TEN-GO | Demo</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d1c">
+  <title>LO-TEN-GO</title>
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><span class="brand-mark">L</span><span>LO-TEN-GO</span><small>DEMO</small></div>
-    <button id="admin-toggle" class="ghost">Administrador</button>
+    <div class="brand"><span class="brand-mark">L</span><span>LO-TEN-GO</span></div>
+    <button id="admin-toggle" class="button button-quiet" type="button">Administrador</button>
   </header>
-  <main>
+
+  <main class="container">
     <section class="hero">
-      <div>
-        <p class="eyebrow">PLATAFORMA DE DEMOSTRACIÓN</p>
-        <h1>Selecciona tus<br><span>números</span></h1>
-        <p class="sub">Elige uno o varios números y asigna una cantidad hipotética a cada uno.</p>
-      </div>
-      <div class="metric"><span>Multiplicador de ejemplo</span><strong>70×</strong><small>Importes ficticios · Sin pagos reales</small></div>
+      <p class="eyebrow">TABLERO DIGITAL</p>
+      <h1>Selecciona tus números</h1>
+      <p class="subhead">Elige uno o varios números y asigna una cantidad hipotética a cada uno.</p>
+      <div class="notice">Demo · Importes ficticios · Sin pagos reales</div>
     </section>
 
-    <section class="panel">
-      <div class="section-head">
-        <div><p class="eyebrow">TABLERO</p><h2>Números disponibles</h2></div>
-        <div class="legend"><i></i> Disponible <b class="selected-dot"></b> Seleccionado</div>
+    <section class="layout">
+      <div class="panel board-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">TABLERO</p><h2>Números disponibles</h2></div>
+          <div class="legend"><span><i class="dot available"></i>Disponible</span><span><i class="dot selected-dot"></i>Seleccionado</span><span><i class="dot unavailable-dot"></i>No disponible</span></div>
+        </div>
+        <div id="numbers" class="number-grid" aria-label="Tablero de números"></div>
+        <p id="load-message" class="message" role="status"></p>
       </div>
-      <div id="numbers" class="numbers"><p class="muted">Conectando con la base de datos…</p></div>
-    </section>
 
-    <section class="panel selection-panel">
-      <div class="section-head"><div><p class="eyebrow">TU SELECCIÓN</p><h2>Resumen hipotético</h2></div></div>
-      <div id="selection" class="selection-empty">Selecciona números para comenzar.</div>
-      <div class="total-row"><span>Total hipotético</span><strong id="total">$0.00</strong></div>
-      <button id="confirm" class="primary" disabled>Confirmar selección</button>
-      <p class="fineprint">Esta página es una simulación. No acepta dinero, pagos ni apuestas reales.</p>
-      <div id="client-message" class="message" aria-live="polite"></div>
+      <aside class="panel selection-panel">
+        <p class="eyebrow">TU SELECCIÓN</p>
+        <h2>Resumen hipotético</h2>
+        <div id="selection" class="selection-empty">Selecciona números para comenzar.</div>
+        <div class="total-row"><span>Total hipotético</span><strong id="total">$0.00</strong></div>
+        <button id="confirm" class="button button-primary full" type="button" disabled>Confirmar selección</button>
+        <p class="fine-print">Esta demostración no acepta pagos ni representa una compra real.</p>
+        <p id="client-message" class="message" role="status"></p>
+      </aside>
     </section>
 
     <section id="admin" class="panel admin-panel hidden">
-      <div class="section-head"><div><p class="eyebrow">ACCESO PRIVADO</p><h2>Panel administrador</h2></div><button id="logout" class="ghost hidden">Cerrar sesión</button></div>
-      <div id="login-box">
-        <label>Correo electrónico<input id="email" type="email" autocomplete="username" placeholder="Correo del administrador"></label>
-        <label>Contraseña<input id="password" type="password" autocomplete="current-password" placeholder="Contraseña"></label>
-        <button id="login" class="primary">Iniciar sesión</button>
+      <div class="panel-heading">
+        <div><p class="eyebrow">CONTROL</p><h2>Panel de administrador</h2></div>
+        <button id="logout" class="button button-quiet hidden" type="button">Cerrar sesión</button>
+      </div>
+      <div id="login-box" class="login-box">
+        <p>Inicia sesión con el usuario administrador creado en Supabase.</p>
+        <label>Correo electrónico<input id="email" type="email" autocomplete="username"></label>
+        <label>Contraseña<input id="password" type="password" autocomplete="current-password"></label>
+        <button id="login" class="button button-primary" type="button">Entrar</button>
+        <p id="admin-message" class="message" role="status"></p>
       </div>
       <div id="admin-content" class="hidden">
-        <h3>Alertas de topes</h3><div id="alerts" class="admin-list">Inicia sesión para consultar alertas.</div>
-        <h3>Confirmaciones ficticias</h3><div id="history" class="admin-list">Cargando historial…</div>
+        <div class="admin-section">
+          <h3>Gestionar números</h3>
+          <p class="muted">Cambia el tope o la disponibilidad de cada número.</p>
+          <div class="table-wrap">
+            <table><thead><tr><th>Número</th><th>Estado</th><th>Acumulado</th><th>Tope USD</th><th>Guardar</th></tr></thead><tbody id="admin-numbers"></tbody></table>
+          </div>
+        </div>
+        <div class="admin-section">
+          <h3>Alertas</h3><div id="alerts" class="record-list">Sin alertas.</div>
+        </div>
+        <div class="admin-section">
+          <h3>Historial de confirmaciones</h3><div id="history" class="record-list">Sin confirmaciones.</div>
+        </div>
       </div>
-      <div id="admin-message" class="message" aria-live="polite"></div>
     </section>
   </main>
-  <footer>LO-TEN-GO · Entorno de demostración</footer>
-  <script type="module" src="app.js"></script>
+  <footer>LO-TEN-GO · Demo de importes ficticios</footer>
+  <script type="module" src="./app.js"></script>
 </body>
 </html>
