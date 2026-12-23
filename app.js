@@ -21,7 +21,7 @@ function renderNumbers(){
     const n=String(i).padStart(2,"0"), row=byNum.get(n);
     const unavailable=row && row.status!=="Available";
     const selected=chosen.has(n);
-    return `<button class="num ${selected?"selected":""} ${unavailable?"unavailable":""}" data-number="${n}" ${unavailable?"disabled":""} title="${row?`Acumulado hipotético ${money(row.simulated_amount_usd)} / tope ${money(row.cap_usd)}`:"Número no configurado"}">${n}</button>`;
+  return `<button types="button" class="num ${selected?"selected":""} ${unavailable?"unavailable":""}" data-number="${n}" ${unavailable?"disabled":""} title="${row?`Acumulado hipotético ${money(row.simulated_amount_usd)} / tope ${money(row.cap_usd)}`:"Número no configurado"}">${n}</button>`;
   }).join("");
   $("numbers").querySelectorAll(".num:not(:disabled)").forEach(b=>b.addEventListener("click",()=>toggleNumber(b.dataset.number)));
 }
